@@ -1,0 +1,143 @@
+# SPDX-FileCopyrightText: Copyright 2026 Contributors to the Thalamus project
+# SPDX-License-Identifier: Apache-2.0
+
+name: Deploy Docs to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+    paths:
+      - 'website/**'
+      - '.github/workflows/deploy-docs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          package-manager-cache: false
+
+      # TODO: once the core API types land, re-generate the API reference:
+      # setup Go + `make docs` (crd-ref-docs) writing
+      # website/docs/thalamus/reference/core-api.md.
+      - name: Set documentation version
+        id: set-version
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          if [[ "${REF_TYPE}" == "branch" ]]; then
+            version="main"
+            chart_version="0.0.0-main"
+          elif [[ "${REF_TYPE}" == "tag" ]]; then
+            version="${REF_NAME}"
+            chart_version="${REF_NAME}"
+          else
+            version=""
+            chart_version=""
+          fi
+          # Latest released tag, or "main" when no release exists yet.
+          latest_release="$(git tag --list 'v*' --sort=-v:refname | head -n 1)"
+          [[ -n "$latest_release" ]] || latest_release="main"
+          # All release tags, newest first, comma separated (e.g. "v0.2.0,v0.1.0").
+          versions="$(git tag --list 'v*' --sort=-v:refname | paste -sd, -)"
+          # Absolute origin of the GitHub Pages site (owner must be lowercase).
+          owner_lc="$(echo "${GITHUB_REPOSITORY_OWNER}" | tr '[:upper:]' '[:lower:]')"
+          docs_base_url="https://${owner_lc}.github.io"
+          echo "version=$version" >> $GITHUB_OUTPUT
+          echo "chart_version=$chart_version" >> $GITHUB_OUTPUT
+          echo "latest_release=$latest_release" >> $GITHUB_OUTPUT
+          echo "versions=$versions" >> $GITHUB_OUTPUT
+          echo "docs_base_url=$docs_base_url" >> $GITHUB_OUTPUT
+
+      - name: Install dependencies
+        working-directory: website
+        run: npm ci
+
+      - name: Build VitePress site
+        working-directory: website
+        run: npm run docs:build
+        env:
+          DOCS_VERSION: ${{ steps.set-version.outputs.version }}
+          CHART_VERSION: ${{ steps.set-version.outputs.chart_version }}
+          PAGES_BASE: ${{ github.event.repository.name }}
+          DOCS_BASE_URL: ${{ steps.set-version.outputs.docs_base_url }}
+          DOCUMENTATION_REPOSITORY_URL: https://github.com/${{ github.repository }}
+
+      - name: Generate root redirect and version manifest
+        id: root-redirect
+        if: ${{ steps.set-version.outputs.version != '' }}
+        env:
+          LATEST_RELEASE: ${{ steps.set-version.outputs.latest_release }}
+          VERSIONS: ${{ steps.set-version.outputs.versions }}
+          REPO_NAME: ${{ github.event.repository.name }}
+          DOCS_BASE_URL: ${{ steps.set-version.outputs.docs_base_url }}
+        run: |
+          # TEMP: redirect to main until the resolution of paths in frozen releases is resolved.
+          target="main"
+          # target="${LATEST_RELEASE}"
+          versions="${VERSIONS}"
+          url="/${REPO_NAME}/${target}/"
+          out="${RUNNER_TEMP}/root-redirect"
+          mkdir -p "$out"
+          touch "$out/.nojekyll"
+          cat > "$out/index.html" <<-EOF
+          	<!DOCTYPE html>
+          	<html>
+          	  <head>
+          	    <meta charset="utf-8">
+          	    <meta http-equiv="refresh" content="0; url=${url}">
+          	    <link rel="canonical" href="${DOCS_BASE_URL}${url}">
+          	    <title>Thalamus Documentation</title>
+          	  </head>
+          	  <body>
+          	    <p>Redirecting to the latest documentation at <a href="${url}">${url}</a>…</p>
+          	  </body>
+          	</html>
+          	EOF
+          jq -n --arg latest "$target" --arg csv "$versions" \
+            '{ latest: $latest, versions: ($csv | split(",") | map(select(. != ""))) }' \
+            > "$out/versions.json"
+          echo "path=$out" >> $GITHUB_OUTPUT
+
+      - name: Deploy versioned docs
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
+        with:
+          folder: website/.vitepress/dist
+          branch: gh-pages
+          target-folder: ${{ steps.set-version.outputs.version }}
+          clean-exclude: pr-preview
+          force: false
+
+      - name: Deploy root redirect
+        if: ${{ steps.root-redirect.outputs.path != '' }}
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
+        with:
+          folder: ${{ steps.root-redirect.outputs.path }}
+          branch: gh-pages
+          target-folder: .
+          clean: false
+          force: false

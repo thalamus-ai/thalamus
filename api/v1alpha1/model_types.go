@@ -1,18 +1,5 @@
-/*
-Copyright 2026.
-
-Licensed under the Apache License, Version 2.0 (the "License");
-you may not use this file except in compliance with the License.
-You may obtain a copy of the License at
-
-    http://www.apache.org/licenses/LICENSE-2.0
-
-Unless required by applicable law or agreed to in writing, software
-distributed under the License is distributed on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-See the License for the specific language governing permissions and
-limitations under the License.
-*/
+// SPDX-FileCopyrightText: Copyright Contributors to the Thalamus project
+// SPDX-License-Identifier: Apache-2.0
 
 package v1alpha1
 
@@ -20,27 +7,6 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 	"k8s.io/apimachinery/pkg/runtime"
 )
-
-/*
-  replicas: 2
-  weights: hf://qwen/qwen3.8-27B
-  weightsPullSecretRef:
-    name: my-secret
-  engine:
-    image: docker.io/vllm/vllm-openai:v0.27.0
-    imagePullSecret:
-    args:
-    - --disable-uvicorn-access-log
-    - --gpu-memory-utilization=0.95
-    - --tensor-parallel-size=2
-    - --default-chat-template-kwargs={"enable_thinking":true}
-    - --reasoning-parser=qwen3
-    - --speculative-config={"method":"mtp","num_speculative_tokens":2}
-    - --enable-auto-tool-choice
-    - --tool-call-parser=qwen3_coder
-  providerRef:
-    name: my-provider
-*/
 
 // ModelSpec defines the desired state of Model
 type ModelSpec struct {
@@ -82,9 +48,35 @@ type EnvVar struct {
 	// "$$(VAR_NAME)" will produce the string literal "$(VAR_NAME)".
 	// Escaped references will never be expanded, regardless of whether the variable
 	// exists or not.
+	// At most one of Value or ValueFrom may be set.
 	// Defaults to "".
 	// +optional
 	Value string `json:"value,omitempty"`
+
+	// ValueFrom references the source of the environment variable value,
+	// e.g. a key in a Secret.
+	// At most one of Value or ValueFrom may be set.
+	// +optional
+	ValueFrom *EnvVarSource `json:"valueFrom,omitempty"`
+}
+
+// EnvVarSource represents the source of an environment variable value.
+type EnvVarSource struct {
+	// SecretKeyRef selects a key of a Secret in the same namespace
+	// as the Model.
+	// +optional
+	SecretKeyRef *SecretKeySelector `json:"secretKeyRef,omitempty"`
+}
+
+// SecretKeySelector selects a key of a Secret.
+type SecretKeySelector struct {
+	// Name of the Secret.
+	// +required
+	Name string `json:"name"`
+
+	// Key of the Secret to select from.
+	// +required
+	Key string `json:"key"`
 }
 
 type ModelPhase string

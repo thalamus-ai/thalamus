@@ -8,13 +8,9 @@
     "docs:preview": "vitepress preview"
   },
   "dependencies": {
-    "js-yaml": "^4.1.0",
     "medium-zoom": "^1.1.0"
   },
   "devDependencies": {
-    "@types/js-yaml": "^4.0.9",
-    "@types/markdown-it": "^14.1.2",
-    "markdown-it": "^15.0.0",
     "markdown-it-footnote": "^4.0.0",
     "vitepress": "1.6.4",
     "vitepress-sidebar": "1.41.0"

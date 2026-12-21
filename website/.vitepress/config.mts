@@ -32,8 +32,6 @@ export default {
   cleanUrls: true,
   lastUpdated: true,
 
-  head: [],
-
   themeConfig: {
     logo: {
       light: '/logo.svg',

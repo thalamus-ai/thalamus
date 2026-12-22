@@ -4,7 +4,7 @@ order: 10
 ---
 
 <script setup>
-import chatExport from '../../../../public/hackathon-2026/naira-chat-export.json'
+import chatExport from '../../../public/hackathon-2026/naira-chat-export.json'
 
 const messages = chatExport[0].chat.history.messages
 </script>

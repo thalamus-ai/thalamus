@@ -6,7 +6,7 @@ order: 30
 # OCM Signature Validation
 
 We packaged the demo models into one signed OCM component, a "model catalog"
-that references the [ModelPack artifacts](/community/hackathons/ipcei-cis-workshop/2026-11/modelpack-oci-distribution).
+that references the [ModelPack artifacts](/community/ipcei-cis-workshop/2026-11/modelpack-oci-distribution).
 One signature vouches for the whole set and is verified before any weight is
 pulled. The catalog also transfers as one unit, so an air-gapped environment
 receives everything in a single verified component, without the `ocm` CLI being
@@ -79,7 +79,7 @@ modctl fetch --output "$OUT" \
 ```
 
 That pattern list is exactly the set of files the
-[model artifact lifecycle](/community/hackathons/ipcei-cis-workshop/2026-11/model-artifact-lifecycle)
+[model artifact lifecycle](/community/ipcei-cis-workshop/2026-11/model-artifact-lifecycle)
 pulls into an engine's volume, namely the weights, config, tokenizer, and
 prompt template.
 
@@ -103,5 +103,5 @@ As with every hackathon deliverable, this is a working skeleton.
 - Resolve the component reference programmatically. A real pipeline resolves references from the artifact spec and handles private-registry credentials.
 
 Combined with the July OCM work on
-[packaging Thalamus as an OCM component](/community/hackathons/ipcei-cis-workshop/2026-07/ocm-packaging),
+[packaging Thalamus as an OCM component](/community/ipcei-cis-workshop/2026-07/ocm-packaging),
 this is the next step toward native support for air-gapped environments.

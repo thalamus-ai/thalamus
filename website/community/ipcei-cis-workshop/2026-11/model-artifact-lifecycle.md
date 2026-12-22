@@ -35,7 +35,7 @@ spec:
 ```
 
 The `base` field points at the weights, as an `hf://` URL or a
-[`modelpack://`](/community/hackathons/ipcei-cis-workshop/2026-11/modelpack-oci-distribution) URL.
+[`modelpack://`](/community/ipcei-cis-workshop/2026-11/modelpack-oci-distribution) URL.
 An optional `draft` field selects a second set of weights for speculative
 decoding, and `volume` points at a PVC so the weights can be prefetched and
 reused.
@@ -72,7 +72,7 @@ With a PVC, a download Job fills the volume before the model is deployed. It
 pulls only the files needed for serving, the weights, config, tokenizer, and
 prompt template. Downloads run through the Hugging Face CLI for `hf://` sources
 and through `modctl` for `modelpack://` sources, see the
-[ModelPack post](/community/hackathons/ipcei-cis-workshop/2026-11/modelpack-oci-distribution).
+[ModelPack post](/community/ipcei-cis-workshop/2026-11/modelpack-oci-distribution).
 Transient network errors retry on their own, so a slow registry does not need
 human attention.
 

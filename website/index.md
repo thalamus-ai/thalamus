@@ -32,7 +32,7 @@ features:
       Highlights from our 2026 hackathons in Potsdam: a model artifact
       lifecycle with OCI-native model distribution, Open Component Model
       integrations, and a Naira plugin for Thalamus.
-    link: /community/hackathons/ipcei-cis-workshop/
+    link: /community/ipcei-cis-workshop/
     linkText: Read more
 
   - icon: 🔌
@@ -41,7 +41,7 @@ features:
       From our November 2026 hackathon with the IronCore team: a central,
       backend-independent API with out-of-tree providers, so new inference
       backends can be added without touching the core repository.
-    link: /community/hackathons/backend-hackathon-2026/
+    link: /community/backend-hackathon-2026/
     linkText: Read more
 
   - icon: 🏗️

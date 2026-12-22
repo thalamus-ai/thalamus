@@ -93,9 +93,9 @@ type ModelStatus struct {
 	// Phase denotes the phase the model is currently in.
 	Phase ModelPhase `json:"phase,omitempty"`
 
-	// ServiceRef references the service object that exposes
+	// InferencePoolRef references the InferencePool that serves
 	// the model.
-	ServiceRef *LocalObjectReference `json:"serviceRef,omitempty"`
+	InferencePoolRef *LocalObjectReference `json:"inferencePoolRef,omitempty"`
 
 	// Conditions represent the current state of the Model resource.
 	// +listType=map

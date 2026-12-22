@@ -18,9 +18,7 @@ Package v1alpha1 contains API Schema definitions for the core v1alpha1 API group
 
 ### Resource Types
 - [Model](#model)
-- [ModelList](#modellist)
 - [Provider](#provider)
-- [ProviderList](#providerlist)
 
 
 
@@ -103,8 +101,7 @@ Model is the Schema for the models API
 
 
 
-_Appears in:_
-- [ModelList](#modellist)
+
 
 | Field | Description | Default | Validation |
 | --- | --- | --- | --- |
@@ -113,24 +110,6 @@ _Appears in:_
 | `metadata` _[ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta)_ | Refer to Kubernetes API documentation for fields of `metadata`. |  | Optional: \{\} <br /> |
 | `spec` _[ModelSpec](#modelspec)_ | spec defines the desired state of Model |  | Required: \{\} <br /> |
 | `status` _[ModelStatus](#modelstatus)_ | status defines the observed state of Model |  | Optional: \{\} <br /> |
-
-
-#### ModelList
-
-
-
-ModelList contains a list of Model
-
-
-
-
-
-| Field | Description | Default | Validation |
-| --- | --- | --- | --- |
-| `apiVersion` _string_ | `core.thalamus.cloud/v1alpha1` | | |
-| `kind` _string_ | `ModelList` | | |
-| `metadata` _[ListMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#listmeta-v1-meta)_ | Refer to Kubernetes API documentation for fields of `metadata`. |  |  |
-| `items` _[Model](#model) array_ |  |  |  |
 
 
 #### ModelPhase
@@ -198,8 +177,7 @@ Provider is the Schema for the providers API
 
 
 
-_Appears in:_
-- [ProviderList](#providerlist)
+
 
 | Field | Description | Default | Validation |
 | --- | --- | --- | --- |
@@ -208,24 +186,6 @@ _Appears in:_
 | `metadata` _[ObjectMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#objectmeta-v1-meta)_ | Refer to Kubernetes API documentation for fields of `metadata`. |  | Optional: \{\} <br /> |
 | `spec` _[ProviderSpec](#providerspec)_ | spec defines the desired state of Provider |  | Required: \{\} <br /> |
 | `status` _[ProviderStatus](#providerstatus)_ | status defines the observed state of Provider |  | Optional: \{\} <br /> |
-
-
-#### ProviderList
-
-
-
-ProviderList contains a list of Provider
-
-
-
-
-
-| Field | Description | Default | Validation |
-| --- | --- | --- | --- |
-| `apiVersion` _string_ | `core.thalamus.cloud/v1alpha1` | | |
-| `kind` _string_ | `ProviderList` | | |
-| `metadata` _[ListMeta](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#listmeta-v1-meta)_ | Refer to Kubernetes API documentation for fields of `metadata`. |  |  |
-| `items` _[Provider](#provider) array_ |  |  |  |
 
 
 #### ProviderSpec

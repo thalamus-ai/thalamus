@@ -1,5 +1,6 @@
 ---
 title: OCM Packaging of Thalamus
+order: 20
 ---
 
 # OCM: Packaging Thalamus as a Component

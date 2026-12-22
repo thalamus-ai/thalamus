@@ -1,5 +1,7 @@
 ---
 title: IPCEI-CIS Hackathon @ SAP Innovation Center Potsdam, November 2026
+sidebarTitle: November 2026
+order: 10
 ---
 
 # IPCEI-CIS Hackathon @ SAP Innovation Center Potsdam, November 2026
@@ -23,7 +25,7 @@ no PVC is used, an init container pulls the weights into the engine pod at
 startup. The operator tracks download progress in the artifact's `Ready`
 condition and prevents deletion while any `Model` still references the artifact.
 
-[Read full post →](/ipcei-cis-workshop/2026-11/model-artifact-lifecycle)
+[Read full post →](/community/hackathons/ipcei-cis-workshop/2026-11/model-artifact-lifecycle)
 
 ## ModelPack & OCI Model Distribution
 
@@ -33,7 +35,7 @@ models as OCI artifacts. With the `modelpack://` source scheme, a
 including GHCR, Keppel, or a sovereign registry of our choice, and have
 `modctl` fetch the weights instead of a Hugging Face download.
 
-[Read full post →](/ipcei-cis-workshop/2026-11/modelpack-oci-distribution)
+[Read full post →](/community/hackathons/ipcei-cis-workshop/2026-11/modelpack-oci-distribution)
 
 ## OCM Signature Validation
 
@@ -44,4 +46,4 @@ set and is verified before any weight is pulled. The component is also a single
 unit of transfer, so the entire catalog can be moved into an air-gapped
 environment in one transfer, arriving as a verified component.
 
-[Read full post →](/ipcei-cis-workshop/2026-11/ocm-signature-validation)
+[Read full post →](/community/hackathons/ipcei-cis-workshop/2026-11/ocm-signature-validation)

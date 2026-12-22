@@ -17,6 +17,7 @@ const sidebarOptions = (scanStartPath: string, resolvePath: string): VitePressSi
   collapsed: true,
   useTitleFromFileHeading: true,
   useTitleFromFrontmatter: true,
+  frontmatterTitleFieldName: 'sidebarTitle',
   useFolderLinkFromIndexFile: true,
   useFolderTitleFromIndexFile: true,
   sortMenusByFrontmatterOrder: true,

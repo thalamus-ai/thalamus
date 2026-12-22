@@ -1,5 +1,7 @@
 ---
 title: IPCEI-CIS Hackathon @ SAP Innovation Center Potsdam
+sidebarTitle: July 2026
+order: 20
 ---
 
 # IPCEI-CIS Hackathon @ SAP Innovation Center Potsdam
@@ -21,16 +23,16 @@ running in Thalamus. With the catalog populated, Naira's **MCP (Model Context Pr
 client such as Open WebUI ask live questions about Thalamus-managed inference instances. For example, clients can ask
 which models are available and what engine configuration they use.
 
-[Read full post →](/ipcei-cis-workshop/2026-07/naira-integration)
+[Read full post →](/community/hackathons/ipcei-cis-workshop/2026-07/naira-integration)
 
 ## OCM: Packaging Thalamus as a Component
 
 Thalamus today is installed through a set of Helm charts and configuration files bundles through a helmfile. Together with the OCM team, we explored packaging the whole Thalamus installation as a single OCM component. The goal is to turn Thalamus into a versioned, transportable artifact that can be pulled from a sovereign OCI registry and installed without relying on external tooling or manual setup. This work is still experimental and needs to mature before it can replace the current installation path.
 
-[Read full post →](/ipcei-cis-workshop/2026-07/ocm-packaging)
+[Read full post →](/community/hackathons/ipcei-cis-workshop/2026-07/ocm-packaging)
 
 ## OCM: Model Weights as an OCM Component
 
 Thalamus currently relies on external registries such as Hugging Face for model weights, which creates a dependency outside our control for a sovereign-cloud offering. We prototyped an integration with the OCM [**model-server**](https://github.com/jakobmoellerdev/model-server) to store model weights as OCM components in an OCI registry of our choice while still exposing them through a Hugging Face-compatible API. During the hackathon we packaged a lightweight demo model, stored it in GHCR, pulled it through the model-server, and served inference from it without the weights ever touching Hugging Face.
 
-[Read full post →](/ipcei-cis-workshop/2026-07/ocm-model-weights)
+[Read full post →](/community/hackathons/ipcei-cis-workshop/2026-07/ocm-model-weights)

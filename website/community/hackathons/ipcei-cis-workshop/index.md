@@ -1,5 +1,6 @@
 ---
 title: IPCEI-CIS Workshop
+order: 10
 ---
 
 # IPCEI-CIS Workshop @ SAP Innovation Center Potsdam
@@ -17,10 +18,10 @@ In the November 2026 edition we built a model artifact lifecycle on top of the
 extended it with OCI-native model distribution through the ModelPack protocol,
 so weights can be pulled from any OCI registry in addition to Hugging Face.
 
-- [Overview](/ipcei-cis-workshop/2026-11/)
-- [Model Artifact Lifecycle](/ipcei-cis-workshop/2026-11/model-artifact-lifecycle)
-- [ModelPack & OCI Model Distribution](/ipcei-cis-workshop/2026-11/modelpack-oci-distribution)
-- [OCM Signature Validation](/ipcei-cis-workshop/2026-11/ocm-signature-validation)
+- [Overview](/community/hackathons/ipcei-cis-workshop/2026-11/)
+- [Model Artifact Lifecycle](/community/hackathons/ipcei-cis-workshop/2026-11/model-artifact-lifecycle)
+- [ModelPack & OCI Model Distribution](/community/hackathons/ipcei-cis-workshop/2026-11/modelpack-oci-distribution)
+- [OCM Signature Validation](/community/hackathons/ipcei-cis-workshop/2026-11/ocm-signature-validation)
 
 ## July 2026
 
@@ -31,7 +32,7 @@ data into Naira's catalog, and two
 itself as an OCM component and distributing model weights through OCM using a
 Hugging Face-compatible API.
 
-- [Overview](/ipcei-cis-workshop/2026-07/)
-- [Naira Integration](/ipcei-cis-workshop/2026-07/naira-integration)
-- [OCM Packaging of Thalamus](/ipcei-cis-workshop/2026-07/ocm-packaging)
-- [OCM Model Weights](/ipcei-cis-workshop/2026-07/ocm-model-weights)
+- [Overview](/community/hackathons/ipcei-cis-workshop/2026-07/)
+- [Naira Integration](/community/hackathons/ipcei-cis-workshop/2026-07/naira-integration)
+- [OCM Packaging of Thalamus](/community/hackathons/ipcei-cis-workshop/2026-07/ocm-packaging)
+- [OCM Model Weights](/community/hackathons/ipcei-cis-workshop/2026-07/ocm-model-weights)

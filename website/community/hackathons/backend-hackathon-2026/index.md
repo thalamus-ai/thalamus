@@ -1,5 +1,7 @@
 ---
 title: Backend Hackathon — An Out-of-Tree Provider Architecture
+sidebarTitle: Backend Hackathon November 2026
+order: 20
 ---
 
 # Backend Hackathon: An Out-of-Tree Provider Architecture

@@ -1,10 +1,11 @@
 ---
 title: Gateway Integrations
+order: 20
 ---
 
 # Gateway Integrations
 
-Thalamus uses [agentgateway](https://agentgateway.dev) as its data plane, and the helm release ships its controller and proxies. Native support for other data planes will follow in the future. See the [Architecture overview](/concepts/architecture) for how the pieces fit together.
+Thalamus uses [agentgateway](https://agentgateway.dev) as its data plane, and the helm release ships its controller and proxies. Native support for other data planes will follow in the future. See the [Architecture overview](/docs/thalamus/architecture) for how the pieces fit together.
 
 This guide shows where to attach common options: authentication, token counting, and rate limiting. Everything beyond these examples is described in the [agentgateway documentation](https://agentgateway.dev/docs/kubernetes/latest/).
 
@@ -12,7 +13,7 @@ All options are configured through `AgentgatewayPolicy` resources. The operator 
 
 ## Prerequisites
 
-- The Thalamus stack from [Getting Started](/getting-started) is installed. agentgateway is part of the release and enabled by default.
+- The Thalamus stack from [Getting Started](/docs/getting-started/) is installed. agentgateway is part of the release and enabled by default.
 - The `inference-gateway` Gateway in the `thalamus` namespace.
 
 ## Authentication
@@ -60,7 +61,7 @@ Keys can also be stored in Secrets instead of ConfigMaps. Both ways, plus other 
 
 For every `Model`, the operator creates an `AgentgatewayBackend` of type `ai`. The gateway counts input and output tokens of every request against it, including streamed responses. No configuration is needed for this.
 
-Counts are exposed as the `agentgateway_gen_ai_client_token_usage` metric on the gateway proxies, labeled by model and token type. To scrape them, enable agentgateway metrics in the thalamus release (see [Perses Dashboards](/perses-dashboards) for the full setup):
+Counts are exposed as the `agentgateway_gen_ai_client_token_usage` metric on the gateway proxies, labeled by model and token type. To scrape them, enable agentgateway metrics in the thalamus release (see [Perses Dashboards](https://thalamus-ai.github.io/provider-native/main/perses-dashboards) for the full setup):
 
 ```yaml
 agentgateway:
@@ -130,7 +131,7 @@ This page covers what Thalamus users most commonly ask for. The agentgateway doc
 
 ## Related
 
-- [Architecture overview](/concepts/architecture)
-- [Request flow](/concepts/runtime/request-flow)
-- [Perses Dashboards](/perses-dashboards)
-- [Getting Started](/getting-started)
+- [Architecture overview](/docs/thalamus/architecture)
+- [Request flow](https://thalamus-ai.github.io/provider-native/main/concepts/runtime/request-flow)
+- [Perses Dashboards](https://thalamus-ai.github.io/provider-native/main/perses-dashboards)
+- [Getting Started](/docs/getting-started/)

@@ -5,7 +5,8 @@ order: 10
 
 # Guides
 
+- [Gateway Integrations](./gateway-integrations)
+
 ## TODO
 
 - TODO([#1](https://github.com/thalamus-ai/thalamus/issues/1)): create the guides overview page.
-- TODO([#1](https://github.com/thalamus-ai/thalamus/issues/1)): move runtime-neutral guides from the provider-native website here.

@@ -1,5 +1,6 @@
 ---
 title: Getting Started
+order: 10
 ---
 
 # Getting Started
@@ -11,24 +12,24 @@ its OpenAI-compatible gateway.
 
 - A Kubernetes cluster with [kubectl](https://kubernetes.io/docs/tasks/tools/)
   access and Helm v3.x.
-- Enough CPU and memory for the [CPU example](https://github.com/thalamus-ai/provider-native/blob/@@DOCS_VERSION@@/examples/model-smollm2-cpu.yaml).
+- Enough CPU and memory for the [CPU example](https://github.com/thalamus-ai/provider-native/blob/main/examples/model-smollm2-cpu.yaml).
   The engine requests 1 CPU and 3 GiB of memory. Its memory limit is 6 GiB.
 - Network access to the container registries and Hugging Face for downloads.
 
 This example uses public model weights and needs no Hugging Face token.
-See [Engine Configuration](/guides/engine-configuration#gpus) for GPU setup and
-[Perses Dashboards](/perses-dashboards) for monitoring.
+See [Engine Configuration](https://thalamus-ai.github.io/provider-native/main/guides/engine-configuration#gpus) for GPU setup and
+[Perses Dashboards](https://thalamus-ai.github.io/provider-native/main/perses-dashboards) for monitoring.
 
 ## 1. Install Thalamus
 
 The chart includes the operator, agentgateway controller, and required CRDs.
 If your cluster already has a Gateway or any of these components, follow
-[Installation](/guides/installation).
+[Installation](https://thalamus-ai.github.io/provider-native/main/guides/installation).
 
 ```bash
 helm upgrade --install thalamus oci://ghcr.io/thalamus-ai/charts/provider-native \
   --namespace thalamus --create-namespace --wait \
-  --version @@CHART_VERSION@@
+  --version 0.0.0-main
 ```
 
 ## 2. Create the gateway
@@ -38,7 +39,7 @@ Apply the example to create `inference-gateway` with an `api` listener in the
 so no Helm value changes are needed.
 
 ```bash
-kubectl apply -f https://raw.githubusercontent.com/thalamus-ai/provider-native/@@DOCS_VERSION@@/examples/gateway.yaml
+kubectl apply -f https://raw.githubusercontent.com/thalamus-ai/provider-native/main/examples/gateway.yaml
 kubectl wait gateway/inference-gateway --namespace thalamus \
   --for=condition=Programmed=True --timeout=120s
 ```
@@ -49,13 +50,13 @@ The example creates a `ModelArtifact` for the weights and a `Model` for serving
 them.
 
 ```bash
-kubectl apply -f https://raw.githubusercontent.com/thalamus-ai/provider-native/@@DOCS_VERSION@@/examples/model-smollm2-cpu.yaml
+kubectl apply -f https://raw.githubusercontent.com/thalamus-ai/provider-native/main/examples/model-smollm2-cpu.yaml
 kubectl wait model/smollm2-135m --namespace thalamus \
   --for=condition=Ready --timeout=600s
 ```
 
 If the wait command times out, follow
-[Troubleshooting](/guides/serving#troubleshooting).
+[Troubleshooting](https://thalamus-ai.github.io/provider-native/main/guides/serving#troubleshooting).
 
 ## 4. Send a request
 
@@ -80,7 +81,7 @@ curl http://localhost:8080/v1/chat/completions \
 
 ## Next steps
 
-- Configure downloads, draft models, and model names with [Serving a Model](/guides/serving).
-- Customize engine settings with [Engine Configuration](/guides/engine-configuration).
-- Set up authentication and rate limits with [Gateway Integrations](/gateway-integrations).
-- Remove Thalamus with [Installation](/guides/installation#uninstall).
+- Configure downloads, draft models, and model names with [Serving a Model](https://thalamus-ai.github.io/provider-native/main/guides/serving).
+- Customize engine settings with [Engine Configuration](https://thalamus-ai.github.io/provider-native/main/guides/engine-configuration).
+- Set up authentication and rate limits with [Gateway Integrations](/docs/guides/gateway-integrations).
+- Remove Thalamus with [Installation](https://thalamus-ai.github.io/provider-native/main/guides/installation#uninstall).

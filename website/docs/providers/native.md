@@ -1,12 +1,14 @@
 ---
-title: Native
+title: Provider Native (llm-d)
 order: 20
 ---
 
-# Native (vLLM)
+# Provider Native (llm-d)
 
-The native runtime provider based on vLLM and llm-d.
+## Overview
 
-## TODO
+Provider Native serves the native runtime. The native runtime is based on [llm-d](https://llm-d.ai).
 
-- TODO([#1](https://github.com/thalamus-ai/thalamus/issues/1)): create overview and link to the provider-native website.
+The provider is maintained in the [provider-native repository](https://github.com/thalamus-ai/provider-native). Its documentation is published on the provider-native website:
+
+- [provider-native documentation](https://thalamus-ai.github.io/provider-native/main/)

@@ -1,12 +1,12 @@
 ---
-title: Dynamo
+title: Provider Dynamo
 order: 30
 ---
 
-# Dynamo
+# Provider Dynamo
 
-The NVIDIA Dynamo provider, the first external provider.
+## Overview
 
-## TODO
+The Dynamo provider integrates the NVIDIA Dynamo runtime into Thalamus.
 
-- TODO([#1](https://github.com/thalamus-ai/thalamus/issues/1)): link to the provider-dynamo website.
+The provider is under development. Links to its documentation will be added when the provider is released.

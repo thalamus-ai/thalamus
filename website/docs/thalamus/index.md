@@ -12,5 +12,4 @@ together.
 
 ## TODO
 
-- TODO([#1](https://github.com/thalamus-ai/thalamus/issues/1)): write a high-level, non-technical architecture overview.
 - TODO([#1](https://github.com/thalamus-ai/thalamus/issues/1)): explain the core planes (core, providers) and link to the provider-architecture and concepts pages below.

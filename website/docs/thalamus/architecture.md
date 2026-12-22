@@ -5,58 +5,42 @@ order: 10
 
 # Architecture
 
-Thalamus is a Kubernetes-native LLM inference stack. 
+Thalamus is a Kubernetes-native LLM inference service. It consists of a provider-independent core and providers that run models on a specific runtime.
 
-It requires an AI-enabled Kubernetes cluster, for example one provided by [Gardener](https://gardener.cloud/). The underlying hardware lifecycle is managed via metal-api and wire-api. Model weights are stored in an object store, container images in an OCI registry. Thalamus' Custom Resource Definitions bundle these together as a model catalog. Operations tooling is built in via industry-standard exporters and custom extensions.
+It requires an AI-enabled Kubernetes cluster, for example one provided by [Gardener](https://gardener.cloud/). Model weights are stored in an object store, container images in an OCI registry. Operations tooling is built in via industry-standard exporters and custom extensions.
 
 ![High-level architecture](./img/high-level-architecture.png)
 
+The diagram shows Thalamus with the native runtime (llm-d and vLLM behind the Gateway API inference extension). Other runtimes take its place in the same stack.
+
+## Core and providers
+
+The core defines what to serve. A `Model` describes the weights, the inference engine, and the `Provider` that runs it. Users interact with core `Model`s only, regardless of the runtime underneath.
+
+A provider is a standalone controller that translates core `Model`s into the resources of one runtime and reports the status back. New runtimes are added as new providers, without changes to the core:
+
+- **Native.** vLLM and llm-d. See the [native runtime architecture](https://thalamus-ai.github.io/provider-native/main/concepts/runtime).
+- **NVIDIA Dynamo.** The first external provider, in development.
+
 ## Inference API
 
-A single OpenAI-compatible HTTP endpoint serves all clients. Other standards, such as Anthropic Messages, are also supported. Thalamus does not route traffic itself, but integrates with a gateway data plane. The operator reconciles each `Model` into CRDs from both the [Gateway API](https://gateway-api.sigs.k8s.io/) and [agentgateway](https://agentgateway.dev). 
-Thalamus natively supports agentgateway as the data plane, with other integrations following in the future.
+A single OpenAI-compatible HTTP endpoint serves all clients. Other standards, such as Anthropic Messages, are also supported. Thalamus does not route traffic itself, but integrates with a gateway data plane, [agentgateway](https://agentgateway.dev) by default. Every ready `Model` is exposed under this endpoint and listed in `/v1/models`.
 
-See [Request flow](https://thalamus-ai.github.io/provider-native/main/concepts/runtime/request-flow) for how a request is routed to a model and replica, and [Gateway Integrations](/docs/guides/gateway-integrations) for what can be configured on the gateway.
+See [Gateway Integrations](/docs/guides/gateway-integrations) for how to access the models.
 
-## Kubernetes AI runtime
+## Infrastructure
 
-### Gateway API Inference Extension
-
-Model-aware HTTP routing built on the Kubernetes Gateway API. Each model is served by an `InferencePool`; requests are routed to the right pool based on the requested model.
-
-### llm-d + vLLM
-
-Model servers run vLLM behind llm-d, which provides KV-cache aware load balancing across the replicas of a model.
-
-### NVIDIA / AMD / Intel GPU Operator
-
-Vendor GPU operators install drivers and expose accelerators to the cluster as schedulable resources.
-
-### GardenLinux
-
-The host operating system on the cluster nodes.
-
-### metal-api and wire-api
-
-The bare-metal and network-fabric APIs that manage the lifecycle of the physical machines and data-center network underneath Kubernetes.
+- **GPU operators.** NVIDIA, AMD, and Intel operators install drivers and expose accelerators as schedulable resources.
+- **GardenLinux.** The host operating system on the cluster nodes.
+- **metal-api and wire-api.** Lifecycle of the physical machines and the data-center network underneath Kubernetes.
+- **Multi-vendor hardware.** Commodity servers from multiple vendors with accelerators from NVIDIA, AMD, and Intel.
 
 ## Platform services
 
-### Keppel
-
-The OCI registry that hosts container images and the LLM catalog referenced by Thalamus' Custom Resource Definitions.
-
-### Ceph
-
-The object store that holds model weights.
-
-### Cortex
-
-GPU scheduling, including gang scheduling for multi-GPU model instances.
-
-### Gardener
-
-Managed Kubernetes. Provisions and operates the AI-enabled clusters Thalamus runs on.
+- **Keppel.** OCI registry for container images and the LLM catalog.
+- **Ceph.** Object store for model weights.
+- **Cortex.** GPU scheduling, including gang scheduling for multi-GPU model instances.
+- **Gardener.** Managed Kubernetes that provisions and operates the AI-enabled clusters.
 
 ## Operations
 
@@ -66,10 +50,6 @@ Metrics, logs, and traces flow through Prometheus, OpenSearch, and OpenTelemetry
 - **node-exporter**: host-level CPU, memory, disk, network
 - **redfish exporter**: hardware/BMC metrics
 - **custom exporters**: inference-specific metrics
-
-## Multi-vendor hardware
-
-Thalamus runs on commodity server hardware from multiple vendors with accelerators from NVIDIA, AMD, and Intel.
 
 ## Confidential computing
 
@@ -87,7 +67,6 @@ The same stack runs in two topologies:
 
 ## Related
 
-- [Runtime](https://thalamus-ai.github.io/provider-native/main/concepts/runtime)
-- [Runtime Request Flow](https://thalamus-ai.github.io/provider-native/main/concepts/runtime/request-flow)
-- [Model CRD API Reference](https://thalamus-ai.github.io/provider-native/main/reference/model-crd-api)
+- [Provider Architecture](./provider-architecture)
 - [Getting Started](/docs/getting-started/)
+- [Native runtime architecture](https://thalamus-ai.github.io/provider-native/main/concepts/runtime)

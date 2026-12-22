@@ -5,7 +5,7 @@ hero:
   name: Thalamus
   text: Sovereign AI Infrastructure
   tagline: >
-    A sovereign, vendor-neutral, and Kubernetes-native inference service based on vLLM, llm-d, the Gateway API inference extension, and Cortex.
+    A sovereign, vendor-neutral, and Kubernetes-native inference service. One API and one endpoint for every model, served by pluggable runtimes.
   image:
     src: /logo.svg
     alt: Thalamus
@@ -21,9 +21,8 @@ features:
   - icon: 🎬
     title: Demo
     details: >
-      See the current Proof of Concept in action: stack deployment on a
-      Gardener cluster, images in Keppel, and the
-      OpenAI-compatible API endpoint.
+      See the native provider in action: stack deployment on a Gardener
+      cluster, images in Keppel, and the OpenAI-compatible API endpoint.
     link: https://thalamus-ai.github.io/provider-native/main/demo
     linkText: Watch the demo
 
@@ -48,8 +47,8 @@ features:
   - icon: 🏗️
     title: Architecture
     details: >
-      Built on vLLM, llm-d, the Gateway API inference extension, Open Component Model, and Cortex.
-      Learn how the components fit together.
+      A provider-independent core with one inference API, and providers
+      that run models on different runtimes. Learn how the pieces fit together.
     link: /docs/thalamus/architecture
     linkText: Architecture overview
 ---

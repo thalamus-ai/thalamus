@@ -5,133 +5,48 @@ order: 20
 
 # Gateway Integrations
 
-Thalamus uses [agentgateway](https://agentgateway.dev) as its data plane, and the helm release ships its controller and proxies. Native support for other data planes will follow in the future. See the [Architecture overview](/docs/thalamus/architecture) for how the pieces fit together.
+Thalamus exposes every ready `Model` under one OpenAI-compatible endpoint. It
+does not route traffic itself, but uses a gateway data plane,
+[agentgateway](https://agentgateway.dev) by default. Native support for other
+data planes will follow. See the [Architecture](/docs/thalamus/architecture)
+for how the pieces fit together.
 
-This guide shows where to attach common options: authentication, token counting, and rate limiting. Everything beyond these examples is described in the [agentgateway documentation](https://agentgateway.dev/docs/kubernetes/latest/).
+## Access a model
 
-All options are configured through `AgentgatewayPolicy` resources. The operator already creates a few of them for model routing and the model list (`body-based-routing`, `model-list`), so use your own names.
-
-## Prerequisites
-
-- The Thalamus stack from [Getting Started](/docs/getting-started/) is installed. agentgateway is part of the release and enabled by default.
-- The `inference-gateway` Gateway in the `thalamus` namespace.
-
-## Authentication
-
-By default the inference API accepts unauthenticated requests. To require authentication, apply a policy that targets the gateway listener:
-
-```yaml
-# apikey-auth.yaml
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
-metadata:
-  name: apikey-auth
-  namespace: thalamus
-spec:
-  targetRefs:
-    - group: gateway.networking.k8s.io
-      kind: Gateway
-      name: inference-gateway
-      sectionName: api
-  traffic:
-    apiKeyAuthentication:
-      mode: Strict
-      configMapSelector:
-        matchLabels:
-          thalamus.cloud/apikey: "true"
-```
-
-Keys are stored as SHA-256 hashes in ConfigMaps, one entry per user or client. Only the hash lives in the cluster, the raw key is handed to the client once:
+Reach the gateway through its external address, or forward its Service to your
+machine. With the native provider, the gateway is `inference-gateway` in the
+`thalamus` namespace:
 
 ```bash
-KEY=$(openssl rand -base64 32 | tr '+/' '-_' | tr -d '=')
-HASH="sha256:$(printf '%s' "$KEY" | openssl dgst -sha256 | awk '{print $NF}')"
-kubectl create configmap apikey-alice \
-  --namespace thalamus \
-  --from-literal=alice='{"keyHash":"'$HASH'","metadata":{"tenant":"team-a"}}'
-kubectl label configmap apikey-alice --namespace thalamus thalamus.cloud/apikey=true
-echo "key for alice: $KEY"
+kubectl port-forward svc/inference-gateway 8080:80 --namespace thalamus
 ```
 
-The optional metadata is readable by other policies and by metrics as `apiKey.tenant`.
+`/v1/models` lists all models the gateway serves. Use one of the listed names
+as `model` in a request:
 
-Keys can also be stored in Secrets instead of ConfigMaps. Both ways, plus other methods such as JWT, basic auth, external authorization services, and CEL based authorization rules, are described in [Security](https://agentgateway.dev/docs/kubernetes/latest/documentation/security/) in the agentgateway docs.
-
-## Token counting
-
-For every `Model`, the operator creates an `AgentgatewayBackend` of type `ai`. The gateway counts input and output tokens of every request against it, including streamed responses. No configuration is needed for this.
-
-Counts are exposed as the `agentgateway_gen_ai_client_token_usage` metric on the gateway proxies, labeled by model and token type. To scrape them, enable agentgateway metrics in the thalamus release (see [Perses Dashboards](https://thalamus-ai.github.io/provider-native/main/perses-dashboards) for the full setup):
-
-```yaml
-agentgateway:
-  monitoring:
-    enabled: true
-    serviceMonitor:
-      extraLabels:
-        release: monitoring
+```bash
+curl http://localhost:8080/v1/models
+curl http://localhost:8080/v1/chat/completions \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "model": "<model>",
+    "messages": [{"role": "user", "content": "Hello!"}]
+  }'
 ```
 
-To break down usage per tenant, attach the key metadata as a metric label by extending the `apikey-auth` policy from [Authentication](#authentication):
+Any OpenAI-compatible client works the same way with
+`http://localhost:8080/v1` as its base URL. Other APIs, such as Anthropic
+Messages, are served on the same endpoint.
 
-```yaml
-spec:
-  frontend:
-    metrics:
-      attributes:
-        add:
-          - name: tenant
-            expression: apiKey.tenant
-```
+## Authentication, token counting, rate limits
 
-Usage can then be grouped by tenant, for example with `sum by (tenant, gen_ai_token_type) (agentgateway_gen_ai_client_token_usage_sum)`. The full per-key setup is described in [Virtual keys](https://agentgateway.dev/docs/kubernetes/latest/documentation/llm/cost-controls/virtual-keys/) in the agentgateway docs.
-
-## Rate limiting
-
-Policies can enforce request limits and token budgets. Attach them to the gateway, or to the `HTTPRoute` of a single model. The operator creates one `HTTPRoute` per `Model`, named `<model>-engine`, for example `qwen3-6-27b-engine`.
-
-```yaml
-# rate-limit.yaml
-apiVersion: agentgateway.dev/v1alpha1
-kind: AgentgatewayPolicy
-metadata:
-  name: rate-limit
-  namespace: thalamus
-spec:
-  targetRefs:
-    - group: gateway.networking.k8s.io
-      kind: Gateway
-      name: inference-gateway
-      sectionName: api
-  traffic:
-    rateLimit:
-      local:
-        - requests: 100
-          unit: Minutes
-          burst: 20
-        - tokens: 10000
-          unit: Hours
-          key: apiKey.tenant
-```
-
-Each entry sets one limit. The `key` field scopes an entry: every distinct value of the expression gets its own bucket, here one token budget per tenant from the key metadata. Requests without a tenant share a single bucket.
-
-Local limits run in each gateway proxy replica. How limits and token budgets behave is described in [Rate limiting for LLMs](https://agentgateway.dev/docs/kubernetes/latest/documentation/llm/rate-limit/) in the agentgateway docs, including [claim-level limits](https://agentgateway.dev/docs/kubernetes/latest/documentation/llm/rate-limit/#claim-level). For budgets shared across replicas, use [global rate limiting](https://agentgateway.dev/docs/kubernetes/latest/documentation/security/rate-limit-global/) through an external service.
-
-## More options
-
-This page covers what Thalamus users most commonly ask for. The agentgateway docs describe the rest:
-
-| Topic | agentgateway docs |
-| --- | --- |
-| Authentication and authorization | [Security](https://agentgateway.dev/docs/kubernetes/latest/documentation/security/) |
-| LLM routing, failover, prompt handling | [LLM consumption](https://agentgateway.dev/docs/kubernetes/latest/documentation/llm/) |
-| Request and token rate limits | [Rate limiting for LLMs](https://agentgateway.dev/docs/kubernetes/latest/documentation/llm/rate-limit/) |
-| Metrics, access logs, traces | [Observability](https://agentgateway.dev/docs/kubernetes/latest/documentation/observability/) |
+Policies are configured on the gateway of the provider. For the native
+provider, see its
+[gateway policy guide](https://thalamus-ai.github.io/provider-native/main/gateway-integrations).
+Everything else is described in the
+[agentgateway documentation](https://agentgateway.dev/docs/kubernetes/latest/).
 
 ## Related
 
-- [Architecture overview](/docs/thalamus/architecture)
-- [Request flow](https://thalamus-ai.github.io/provider-native/main/concepts/runtime/request-flow)
-- [Perses Dashboards](https://thalamus-ai.github.io/provider-native/main/perses-dashboards)
 - [Getting Started](/docs/getting-started/)
+- [Architecture](/docs/thalamus/architecture)

@@ -17,7 +17,7 @@ The cluster-scoped `Provider` resource, defined in the `core.thalamus.cloud/v1al
 
 ## Provider Contract
 
-A provider implements the core contract. The contract is defined by the core API. A provider must:
+A provider implements the contract defined by the core API and must:
 
 - Translate core [`Model`](/docs/thalamus/concepts/model) resources into runtime-specific resources.
 - Fill the `inferencePoolRef` in the core `Model` status. It references the `InferencePool` that serves the model.

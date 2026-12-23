@@ -1,5 +1,6 @@
 import markdownItFootnote from 'markdown-it-footnote'
 import { generateSidebar } from 'vitepress-sidebar'
+import { withMermaid } from 'vitepress-plugin-mermaid'
 import type { VitePressSidebarOptions } from 'vitepress-sidebar'
 
 const repoUrl =
@@ -30,7 +31,7 @@ const allSidebars = {
   '/community/': generateSidebar([sidebarOptions('community', '/community/')])['/community/'],
 }
 
-export default {
+export default withMermaid({
   title: 'Thalamus',
   description: 'Vendor-neutral, Kubernetes-native LLM inference service.',
 
@@ -75,4 +76,16 @@ export default {
       md.use(markdownItFootnote)
     },
   },
-}
+
+  mermaid: {
+    flowchart: {
+      curve: 'stepAfter',
+    },
+  },
+
+  vite: {
+    optimizeDeps: {
+      include: ['fastdom', 'fastdom/extensions/fastdom-promised.js'],
+    },
+  },
+})

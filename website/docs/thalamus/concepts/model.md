@@ -11,7 +11,7 @@ A model represents one or more instances of the same LLM weights and configurati
 
 ## Model Resource
 
-A model is described by the `Model` resource in the `core.thalamus.cloud/v1alpha1` API group. The `Model` resource is namespaced. Its spec defines:
+The namespaced `Model` resource, defined in the `core.thalamus.cloud/v1alpha1` API group, has a spec that defines:
 
 - `providerRef`: the `Provider` that runs this model.
 - `weights`: the location of the model weights, for example a Hugging Face repository.

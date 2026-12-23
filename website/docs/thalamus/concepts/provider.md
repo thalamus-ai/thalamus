@@ -13,7 +13,7 @@ A provider is a standalone controller. It lives in its own repository, separate 
 
 ## Provider Resource
 
-A provider is described by the `Provider` resource in the `core.thalamus.cloud/v1alpha1` API group. It is cluster-scoped. Its `spec.providerID` identifies the provider, for example `native` or `dynamo`. See the [Core API Reference](/docs/thalamus/reference/core-api) for the full resource.
+The cluster-scoped `Provider` resource, defined in the `core.thalamus.cloud/v1alpha1` API group, identifies the provider through `spec.providerID` (e.g. `native` or `dynamo`). See the [Core API Reference](/docs/thalamus/reference/core-api) for the full resource.
 
 ## Provider Contract
 

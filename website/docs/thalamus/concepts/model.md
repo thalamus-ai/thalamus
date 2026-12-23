@@ -20,7 +20,7 @@ The namespaced `Model` resource, defined in the `core.thalamus.cloud/v1alpha1` A
 
 ## Model Lifecycle
 
-The status of a `Model` reports its phase and the `InferencePool` that serves it. The provider fills the status. The core uses it to route requests. A model can be:
+The provider populates the `Model` status with its phase and the `InferencePool` serving it, which the core uses to route requests. A model can be:
 
 - `Pending`: the provider has not finished setting the model up.
 - `Running`: the model is served and can process requests.

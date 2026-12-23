@@ -165,7 +165,7 @@ _Appears in:_
 | Field | Description | Default | Validation |
 | --- | --- | --- | --- |
 | `phase` _[ModelPhase](#modelphase)_ | Phase denotes the phase the model is currently in. |  |  |
-| `serviceRef` _[LocalObjectReference](#localobjectreference)_ | ServiceRef references the service object that exposes<br />the model. |  |  |
+| `inferencePoolRef` _[LocalObjectReference](#localobjectreference)_ | InferencePoolRef references the InferencePool that serves<br />the model. |  |  |
 | `conditions` _[Condition](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.35/#condition-v1-meta) array_ | Conditions represent the current state of the Model resource. |  | Optional: \{\} <br /> |
 
 

@@ -217,12 +217,9 @@ spec:
                 x-kubernetes-list-map-keys:
                 - type
                 x-kubernetes-list-type: map
-              phase:
-                description: Phase denotes the phase the model is currently in.
-                type: string
-              serviceRef:
+              inferencePoolRef:
                 description: |-
-                  ServiceRef references the service object that exposes
+                  InferencePoolRef references the InferencePool that serves
                   the model.
                 properties:
                   name:
@@ -230,6 +227,9 @@ spec:
                 required:
                 - name
                 type: object
+              phase:
+                description: Phase denotes the phase the model is currently in.
+                type: string
             type: object
         required:
         - spec

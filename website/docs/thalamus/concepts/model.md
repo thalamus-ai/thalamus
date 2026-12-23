@@ -1,0 +1,30 @@
+---
+title: Model
+order: 25
+---
+
+# Model
+
+## Overview
+
+A model represents one or more instances of the same LLM weights and configuration: engine, arguments, environment and provider. An example is a `Qwen-3.8-27B` model with several replicas. The core `Model` resource describes what to serve, while the provider and runtime determine how to serve it.
+
+## Model Resource
+
+The namespaced `Model` resource, defined in the `core.thalamus.cloud/v1alpha1` API group, has a spec that defines:
+
+- `providerRef`: the `Provider` that runs this model.
+- `weights`: the location of the model weights, for example a Hugging Face repository.
+- `engine`: the inference engine image and its arguments.
+- `replicas`: the number of instances to run.
+
+## Model Lifecycle
+
+The provider populates the `Model` status with its phase and the `InferencePool` serving it, which the core uses to route requests. A model can be:
+
+- `Pending`: the provider has not finished setting the model up.
+- `Running`: the model is served and can process requests.
+- `Inactive`: the model is stopped and cannot process requests.
+- `Failed`: the model could not be set up.
+
+See [Engine](/docs/thalamus/concepts/engine) for the software that executes a model. See the [Core API Reference](/docs/thalamus/reference/core-api) for the full resource.

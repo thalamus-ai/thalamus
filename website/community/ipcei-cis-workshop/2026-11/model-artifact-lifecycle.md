@@ -93,17 +93,17 @@ other downloaded them directly from a ModelPack artifact in GHCR at startup.
 First the prefetch path. The Hugging Face model applies, a download Job fills
 a PVC, and the engine only comes up once the weights are in place.
 
-![Hugging Face model prefetched into a PVC by a download Job](/artifact-lifecycle.gif)
+![Hugging Face model prefetched into a PVC by a download Job](/community/ipcei-cis-workshop/2026-11/artifact-lifecycle.gif)
 
 The ModelPack model has no PVC, so an init container downloads the weights into
 the pod before the engine starts.
 
-![ModelPack model downloaded by an init container at startup](/artifact-no-prefetch.gif)
+![ModelPack model downloaded by an init container at startup](/community/ipcei-cis-workshop/2026-11/artifact-no-prefetch.gif)
 
 Deleting an artifact that a model still references is held back by a finalizer
 until the model is gone.
 
-![Artifact held by a finalizer while a model still references it](/artifact-protection.gif)
+![Artifact held by a finalizer while a model still references it](/community/ipcei-cis-workshop/2026-11/artifact-protection.gif)
 
 ## What's next
 

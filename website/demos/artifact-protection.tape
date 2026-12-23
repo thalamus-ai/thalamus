@@ -1,4 +1,4 @@
-Output ../public/artifact-protection.gif
+Output ../public/community/ipcei-cis-workshop/2026-11/artifact-protection.gif
 
 Set Width 2000
 Set Height 700

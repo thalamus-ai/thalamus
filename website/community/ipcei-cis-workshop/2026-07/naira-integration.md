@@ -4,7 +4,7 @@ order: 10
 ---
 
 <script setup>
-import chatExport from '../../../public/hackathon-2026/naira-chat-export.json'
+import chatExport from '../../../public/community/ipcei-cis-workshop/2026-07/naira-chat-export.json'
 
 const messages = chatExport[0].chat.history.messages
 </script>
@@ -32,15 +32,15 @@ details about Thalamus-managed models.
 
 <ImageCarousel
   :images="[
-    { src: '/hackathon-2026/naira-chat-engine.png', alt: 'Engine settings response' },
-    { src: '/hackathon-2026/naira-chat-models.png', alt: 'Model list response' },
-    { src: '/hackathon-2026/naira-chat-tool-call.png', alt: 'Tool call detail' }
+    { src: '/community/ipcei-cis-workshop/2026-07/naira-chat-engine.png', alt: 'Engine settings response' },
+    { src: '/community/ipcei-cis-workshop/2026-07/naira-chat-models.png', alt: 'Model list response' },
+    { src: '/community/ipcei-cis-workshop/2026-07/naira-chat-tool-call.png', alt: 'Tool call detail' }
   ]"
   caption="Open WebUI chat using the Naira MCP server to answer live questions about Thalamus-managed models."
 />
 
 You can also read the full conversation below or download the raw
-[Open WebUI chat export](https://raw.githubusercontent.com/thalamus-ai/thalamus/main/website/public/hackathon-2026/naira-chat-export.json).
+[Open WebUI chat export](https://raw.githubusercontent.com/thalamus-ai/thalamus/main/website/public/community/ipcei-cis-workshop/2026-07/naira-chat-export.json).
 
 ## How It Works
 

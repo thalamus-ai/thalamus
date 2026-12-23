@@ -1,4 +1,4 @@
-Output ../public/artifact-no-prefetch.gif
+Output ../public/community/ipcei-cis-workshop/2026-11/artifact-no-prefetch.gif
 
 Set Width 2000
 Set Height 700

@@ -7,7 +7,7 @@ hero:
   tagline: >
     A sovereign, vendor-neutral and Kubernetes-native inference service with pluggable inference runtimes and native runtime, based on vLLM, llm-d, the Gateway API inference extension, and Cortex.
   image:
-    src: /logo.svg
+    src: /brand/logo.svg
     alt: Thalamus
   actions:
     - theme: brand

@@ -48,7 +48,7 @@ in-memory index of the models it finds, and exposes them over four API surfaces 
 unmodified Hugging Face, Ollama, OpenAI, or MLflow client can consume them. It does **no** inference and **no** proxying of
 weights beyond streaming them through; it is pure model *distribution* with supply-chain traceability from OCM signatures.
 
-![model-server architecture: AI clients → model-server → OCM components in an OCI registry](/model-server-overview.png)
+![model-server architecture: AI clients → model-server → OCM components in an OCI registry](/community/ipcei-cis-workshop/2026-07/model-server-overview.png)
 
 *Diagram source: [jakobmoellerdev](https://github.com/jakobmoellerdev/model-server)*
 

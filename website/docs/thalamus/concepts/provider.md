@@ -7,7 +7,7 @@ order: 10
 
 ## Overview
 
-A provider is an integration that operates a [runtime](/docs/thalamus/concepts/runtime). Examples are the [native provider](/docs/providers/native) for the native runtime and the [Dynamo provider](/docs/providers/dynamo) for the NVIDIA Dynamo runtime. A provider runs models on a runtime by translating core `Model` instances into runtime-specific resources. It reports the status of the models from the runtime back to the core API.
+A provider is an integration that operates a [runtime](/docs/thalamus/concepts/runtime). Examples are the [native provider](https://thalamus-ai.github.io/provider-native/main/) for the native runtime and the [Dynamo provider](https://docs.nvidia.com/dynamo/latest) for the NVIDIA Dynamo runtime. A provider runs models on a runtime by translating core `Model` instances into runtime-specific resources. It reports the status of the models from the runtime back to the core API.
 
 A provider is a standalone controller that lives in its own repository, separate from the core. This keeps the core runtime-independent. New runtimes can be integrated by adding a provider.
 
@@ -23,4 +23,4 @@ A provider implements the contract defined by the core API and must:
 - Fill the `inferencePoolRef` in the core `Model` status. It references the `InferencePool` that serves the model.
 - Report the status of each model back to the core API.
 
-See [Provider Architecture](/docs/thalamus/provider-architecture) for the design. See [Providers](/docs/providers/) for the available providers.
+See [Architecture](/docs/thalamus/architecture) for the design. See [Providers](/docs/providers/) for the available providers.

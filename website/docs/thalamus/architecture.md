@@ -9,8 +9,6 @@ Thalamus is a Kubernetes-native LLM inference service. It consists of a provider
 
 It requires an AI-enabled Kubernetes cluster, for example one provided by [Gardener](https://gardener.cloud/). The underlying hardware lifecycle is managed via metal-api and wire-api. Model weights are stored in an object store, container images in an OCI registry. Thalamus' Custom Resource Definitions bundle these together as a model catalog. Operations tooling is built in via industry-standard exporters and custom extensions.
 
-![High-level architecture](./img/high-level-architecture.png)
-
 ## Inference API
 
 A single OpenAI-compatible HTTP endpoint serves all clients. Other standards, such as Anthropic Messages, are also supported. Thalamus does not route traffic itself, but integrates with a gateway data plane. 

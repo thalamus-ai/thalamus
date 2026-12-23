@@ -7,7 +7,7 @@ order: 20
 
 ## Overview
 
-The runtime is the serving platform that orchestrates resources for inference. It runs the model servers and routes requests to them. Examples are the [native runtime](/docs/providers/native), [NVIDIA Dynamo](/docs/providers/dynamo), and [KServe](https://kserve.github.io/website/).
+The runtime is the serving platform that orchestrates inference resources, runs model servers, and routes requests to them. Examples are the [native runtime](/docs/providers/native), [NVIDIA Dynamo](/docs/providers/dynamo), and [KServe](https://kserve.github.io/website/).
 
 ## Runtime and Provider
 

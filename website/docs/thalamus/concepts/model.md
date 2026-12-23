@@ -7,7 +7,7 @@ order: 25
 
 ## Overview
 
-A model represents one or more instances of the same LLM type. An example is a `Qwen-3.8-27B` model with several replicas. The core `Model` resource describes what to serve. It does not describe how to serve it. The provider and the runtime decide that.
+A model represents one or more instances of the same LLM weights and configuration: engine, arguments, environment and provider. An example is a `Qwen-3.8-27B` model with several replicas. The core `Model` resource describes what to serve. It does not describe how to serve it. The provider and the runtime decide that.
 
 ## Model Resource
 

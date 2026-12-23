@@ -4,6 +4,7 @@ title: Documentation
 
 # Documentation
 
-## TODO
+## Overview
 
-- TODO([#1](https://github.com/thalamus-ai/thalamus/issues/1)): create documentation overview page.
+How to get started with Thalamus, guides for using it, the provider-independent
+core, and the available providers.

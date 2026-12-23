@@ -5,10 +5,10 @@ order: 30
 
 # Thalamus
 
+## Overview
+
 The provider-independent core: API, common components, and how the planes fit
 together.
-
-- [Architecture](./architecture)
 
 ## TODO
 

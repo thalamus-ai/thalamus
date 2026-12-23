@@ -11,6 +11,6 @@ The runtime is the serving platform that orchestrates inference resources, runs 
 
 ## Runtime and Provider
 
-Runtimes are standalone components that handle LLM inference requests. They can be operated without Thalamus core components. Each runtime is tied to a [provider](/docs/thalamus/concepts/provider), a compatibility layer for the Thalamus ecosystem. This allows operators to define models generically using the [Model abstraction](/docs/thalamus/concepts/model). They can switch providers without changing the model.
+Runtimes are standalone components that handle LLM inference requests and can operate independently of Thalamus core components. Each runtime is paired with a provider, which acts as a compatibility layer for the Thalamus ecosystem. This allows operators to define models generically using the [Model abstraction](/docs/thalamus/concepts/model). They can switch providers without changing the model.
 
 See [Provider](/docs/thalamus/concepts/provider) for how runtimes and providers relate.

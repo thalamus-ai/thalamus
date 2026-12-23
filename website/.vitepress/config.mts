@@ -24,26 +24,9 @@ const sidebarOptions = (scanStartPath: string, resolvePath: string): VitePressSi
   frontmatterOrderDefaultValue: 1000,
 })
 
-const docsSidebar = generateSidebar([sidebarOptions('docs', '/docs/')])['/docs/']
-const communitySidebar = generateSidebar([sidebarOptions('community', '/community/')])['/community/']
-
-const sidebar = {
-  ...docsSidebar,
-  items: [
-    ...docsSidebar.items,
-    {
-      text: 'Community',
-      base: communitySidebar.base,
-      link: 'index.md',
-      collapsed: true,
-      items: communitySidebar.items,
-    },
-  ],
-}
-
 const allSidebars = {
-  '/docs/': sidebar,
-  '/community/': sidebar,
+  '/docs/': generateSidebar([sidebarOptions('docs', '/docs/')])['/docs/'],
+  '/community/': generateSidebar([sidebarOptions('community', '/community/')])['/community/'],
 }
 
 export default {

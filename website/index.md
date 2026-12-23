@@ -5,7 +5,7 @@ hero:
   name: Thalamus
   text: Sovereign AI Infrastructure
   tagline: >
-    A sovereign, vendor-neutral and Kubernetes-native inference service with pluggable inference runtimes and native runtime, based on vLLM, llm-d, the Gateway API inference extension, and Cortex.
+    A sovereign, vendor-neutral and Kubernetes-native inference service with pluggable inference runtimes and native runtime, based on vLLM, llm-d, and the Gateway API inference extension.
   image:
     src: /brand/logo.svg
     alt: Thalamus

@@ -20,6 +20,7 @@ const sidebarOptions = (scanStartPath: string, resolvePath: string): VitePressSi
   frontmatterTitleFieldName: 'sidebarTitle',
   useFolderLinkFromIndexFile: true,
   useFolderTitleFromIndexFile: true,
+  capitalizeFirst: true,
   sortMenusByFrontmatterOrder: true,
   frontmatterOrderDefaultValue: 1000,
 })
@@ -47,7 +48,7 @@ export default {
 
     nav: [
       { text: 'Getting Started', link: '/docs/getting-started/' },
-      { text: 'Documentation', link: '/docs/' },
+      { text: 'Documentation', link: '/docs/thalamus/architecture' },
       { text: 'Community', link: '/community/' },
     ],
 

@@ -9,7 +9,7 @@ order: 10
 
 A provider is an integration that operates a [runtime](/docs/thalamus/concepts/runtime). Examples are the [native provider](/docs/providers/native) for the native runtime and the [Dynamo provider](/docs/providers/dynamo) for the NVIDIA Dynamo runtime. A provider runs models on a runtime by translating core `Model` instances into runtime-specific resources. It reports the status of the models from the runtime back to the core API.
 
-A provider is a standalone controller. It lives in its own repository, separate from the core. This keeps the core runtime-independent. New runtimes can be integrated by adding a provider.
+A provider is a standalone controller that lives in its own repository, separate from the core. This keeps the core runtime-independent. New runtimes can be integrated by adding a provider.
 
 ## Provider Resource
 
